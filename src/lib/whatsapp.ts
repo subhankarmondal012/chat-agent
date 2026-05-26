@@ -15,5 +15,10 @@ export async function sendWhatsAppMessage(to: string, body: string) {
       }),
     }
   );
-  return res.json();
+
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(`WhatsApp API error: ${JSON.stringify(data.error || data)}`);
+  }
+  return data;
 }
